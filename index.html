@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mugon Labs</title>
-<meta name="description" content="Juegos de Mugon Labs para jugar en pareja desde el móvil: Cómplices y los escape rooms para dos.">
+<meta name="description" content="Juegos de Mugon Labs para jugar en pareja desde el móvil. Cómplices: un asesinato, dos móviles y la mitad de las pistas en cada uno.">
 <meta name="theme-color" content="#12131f">
 <link rel="icon" href="img/simbolo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icono-180.png">
@@ -29,6 +29,8 @@ h2{margin:0;font-size:27px;line-height:1.15;font-weight:700}
 .g a:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
 footer{border-top:1px solid #2c2f47;padding:22px 0 40px;color:var(--mut);font-size:15px}
 @media(max-width:700px){.g{grid-template-columns:1fr}h1{margin:40px 0 26px}}
+/* con un solo juego, la tarjeta ocupa todo el ancho */
+@media(min-width:701px){.g li:only-child{grid-column:1/-1}.g li:only-child a{flex-direction:row}.g li:only-child img{width:56%}.g li:only-child .t{justify-content:center;padding:32px 36px}.g li:only-child .b{margin-top:8px}.g li:only-child h2{font-size:36px}}
 </style>
 </head>
 <body>
@@ -38,7 +40,6 @@ footer{border-top:1px solid #2c2f47;padding:22px 0 40px;color:var(--mut);font-si
 <h1>Juegos para jugar en pareja</h1>
 <ul class="g">
 <li><a href="complices/"><img src="img/complices.webp" alt="" width="960" height="600"><span class="t"><h2>Cómplices</h2><p>Un asesinato, dos móviles y la mitad de las pistas en cada uno. Solo hablando descubriréis quién lo hizo. El primer caso es gratis.</p><span class="b">Jugar gratis</span></span></a></li>
-<li><a href="escape-rooms/"><img src="img/escape-rooms.webp" alt="" width="960" height="600"><span class="t"><h2>Escape rooms para dos</h2><p>Tres salas para escapar juntos con un solo móvil: fácil, media y difícil. De 20 a 60 minutos.</p><span class="b">Elegir sala</span></span></a></li>
 </ul>
 </main>
 <footer>Mugon Labs, 2026</footer>
