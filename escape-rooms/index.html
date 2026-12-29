@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escape rooms para dos</title>
+<meta name="description" content="Escape rooms para jugar de dos en dos en un mismo móvil: El Observatorio (fácil), El Expreso Nocturno (medio) y La Botica del doctor Roig (difícil).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M10 14V10a6 6 0 0 1 12 0v4%22 fill=%22none%22 stroke=%22%23f3ece0%22 stroke-width=%223%22/%3E%3Crect x=%226%22 y=%2214%22 width=%2220%22 height=%2215%22 rx=%223%22 fill=%22%23ff7a59%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;700;800&display=swap">
+<style>
+/* VOICE occasion: a small games shelf, inviting and a little mysterious
+   IDEA a corridor of three locked doors; the number of padlocks is the difficulty
+   PICTURE each room drawn as the door you are about to open
+   COLOUR near-black ground, each door in its own room's colours, cream ink
+   TYPE Fraunces display + Nunito Sans text
+   LAYOUT title on top, three doors in a row on a laptop, stacked on a phone */
+:root{color-scheme:dark;--bg:#141114;--ink:#f3ece0;--mute:#b9aeb0;--line:#3a3036}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 18px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
+.top h1{font-size:clamp(36px,6vw,52px);text-wrap:balance}
+.top p{margin:0;color:var(--mute);max-width:34em}
+</style>
+<header class="top">
+  <h1>Escape rooms para dos</h1>
+  <p>Tres salas para jugar en pareja con un solo móvil. Leed, pensad juntos y salid antes de que se acabe el tiempo.</p>
+</header>
+
+<style>
+.doors{max-width:1180px;margin:0 auto;padding:8px max(5vw,16px) 32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.door{display:grid;grid-template-rows:auto 1fr;background:var(--c1);border-radius:150px 150px 18px 18px;overflow:hidden;text-decoration:none;border:1px solid color-mix(in srgb,var(--c3) 30%,transparent);transition:transform .2s}
+.door:hover{transform:translateY(-4px)}
+.door:focus-visible{outline:3px solid var(--c3);outline-offset:4px}
+.door svg{display:block;width:100%;height:auto}
+.dt{padding:18px 20px 22px;display:grid;gap:8px;align-content:start}
+.dt h2{font-size:28px}
+.lv{display:flex;align-items:center;gap:8px;color:var(--c3);font-weight:800;font-size:15px}
+.lv svg{width:18px;height:20px}
+.lv .off{opacity:.25}
+.dt p{margin:0;color:color-mix(in srgb,var(--ink) 80%,var(--c1))}
+.st{font-size:14px;color:var(--mute)}
+.st b{color:var(--ink)}
+.go{justify-self:start;margin-top:6px;background:var(--c3);color:var(--c4);font-weight:800;border-radius:12px;padding:11px 22px;min-height:44px}
+@media(max-width:860px){.doors{grid-template-columns:1fr;max-width:560px}.door{border-radius:120px 120px 18px 18px}}
+</style>
+<main class="doors" id="doors"></main>
+
+<style>
+.how{max-width:1180px;margin:0 auto;padding:8px max(5vw,16px) 48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;color:var(--mute);font-size:15px}
+.how b{display:block;color:var(--ink);font:600 18px/1.2 Fraunces,Georgia,serif;margin-bottom:4px}
+@media(max-width:860px){.how{grid-template-columns:1fr;max-width:560px}}
+</style>
+<section class="how">
+  <div><b>Un móvil, dos cabezas</b>Pensados para jugar juntos en el mismo teléfono. Algunos mecanismos necesitan cuatro manos a la vez.</div>
+  <div><b>Pistas cuando las necesitéis</b>Cada reto tiene tres pistas; la última es la solución. Al final veréis cuántas habéis usado.</div>
+  <div><b>Partida guardada</b>Si cerráis el navegador, podéis continuar donde lo dejasteis. Vuestros mejores tiempos se quedan en este móvil.</div>
+</section>
+<footer style="max-width:1180px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--mute);font-size:15px">Un juego de <a href="../"><b>Mugon Labs</b></a>.</footer>
+
+<script>
+{
+const LOCK='<svg viewBox="0 0 18 20"><path d="M5 9V6a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="2" y="9" width="14" height="10" rx="2" fill="currentColor"/></svg>';
+const ART={
+observatorio:`<svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#0b1a2e"/>${[[30,30],[70,60],[250,40],[220,90],[270,120],[40,110],[120,24],[180,50]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.4" fill="#fff"/>`).join('')}<path d="M232 30l-44 26" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/><circle cx="188" cy="56" r="3.5" fill="#fff"/><path d="M60 200V140a90 70 0 0 1 180 0v60z" fill="#16353d"/><path d="M140 70h20v70h-20z" fill="#0b1a2e"/><g transform="rotate(-30 150 130)"><rect x="132" y="86" width="40" height="18" rx="4" fill="#c9a25a"/></g><path d="M60 140h180" stroke="#0f252b" stroke-width="4"/><rect x="130" y="160" width="40" height="40" rx="20" fill="#2a1a11"/></svg>`,
+expreso:`<svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#160a0d"/><path d="M0 170H300" stroke="#3a2a30" stroke-width="2"/><g fill="#2b1418">${[170,210,250].map(x=>`<path d="M${x} 200V160h34v40h-6v-18a11 11 0 0 0-22 0v18z"/>`).join('')}</g><path d="M110 130L270 110V160L110 150z" fill="#ffd166" fill-opacity=".25"/><g fill="#5a2f37"><rect x="16" y="110" width="96" height="48" rx="6"/><rect x="72" y="86" width="40" height="30"/><rect x="28" y="92" width="14" height="22"/></g><circle cx="112" cy="140" r="6" fill="#ffd166"/>${[34,62,90].map(x=>`<circle cx="${x}" cy="164" r="10" fill="#2b1418" stroke="#ffd166" stroke-width="2"/>`).join('')}<path d="M30 80c10-14 30-10 40-24" stroke="#cdb3ab" stroke-opacity=".5" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`,
+botica:`<svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#1e1418"/><rect x="20" y="40" width="260" height="8" fill="#6b4329"/><rect x="20" y="110" width="260" height="8" fill="#6b4329"/>${[0,1,2,3,4,5].map(i=>`<rect x="${30+i*42}" y="${i%2?8:4}" width="30" height="${i%2?32:36}" rx="5" fill="#efeae0"/><rect x="${30+i*42}" y="${i%2?14:10}" width="30" height="4" fill="#2f4f9e"/>`).join('')}${[0,1,2,3,4].map(i=>`<rect x="${36+i*52}" y="${72+(i%2)*6}" width="28" height="${38-(i%2)*6}" rx="5" fill="#efeae0"/><rect x="${36+i*52}" y="${80+(i%2)*6}" width="28" height="4" fill="#2f4f9e"/>`).join('')}<path d="M130 140h40v14l20 30a10 10 0 0 1-8 16h-64a10 10 0 0 1-8-16l20-30z" fill="#cfe3ea" fill-opacity=".2" stroke="#cfe3ea" stroke-width="2"/><path d="M114 182h72l4 6a8 8 0 0 1-7 12h-66a8 8 0 0 1-7-12z" fill="#8fd694"/><circle cx="150" cy="168" r="3" fill="#8fd694"/></svg>`};
+const ROOMS=[
+ {id:'observatorio',name:'El Observatorio',lvl:1,lvlName:'Fácil',time:'Unos 20 minutos',pitch:'Un viejo observatorio, una astrónoma desaparecida y una cúpula que se sella a medianoche.',c:['#132a30','#3fa79a','#ff7a59','#2a0f05']},
+ {id:'expreso',name:'El Expreso Nocturno',lvl:2,lvlName:'Media',time:'Unos 40 minutos',pitch:'1931. Un tren lanzado hacia un viaducto derrumbado, cuatro vagones y un maquinista inconsciente.',c:['#33181d','#9ad1c0','#ffd166','#2a1a00']},
+ {id:'botica',name:'La Botica del doctor Roig',lvl:3,lvlName:'Difícil',time:'Unos 60 minutos',pitch:'1897. Una botica cerrada, cuatro aprendices, un armario de venenos y un elixir a medio terminar.',c:['#2b1d23','#e8c07a','#8fd694','#0e2410']}];
+let P={};try{P=JSON.parse(localStorage.getItem('cerrojo-progreso')||'{}')||{}}catch(e){}
+const fmt=ms=>{const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);return m+':'+String(s).padStart(2,'0')};
+const status=r=>{const p=P[r.id]||{};let cur=null;try{cur=JSON.parse(localStorage.getItem('cerrojo-'+r.id)||'null')}catch(e){}
+ if(cur&&cur.started&&!cur.done)return ['Partida a medias','Continuar'];
+ if(p.best)return [`Superada. Mejor tiempo: <b>${fmt(p.best)}</b>, con ${p.bestHints||0} ${p.bestHints===1?'pista':'pistas'}`,'Jugar otra vez'];
+ return ['Sin jugar todavía','Jugar']};
+document.getElementById('doors').innerHTML=ROOMS.map(r=>{const [st,btn]=status(r);return `<a class="door" href="${r.id}/" style="--c1:${r.c[0]};--c2:${r.c[1]};--c3:${r.c[2]};--c4:${r.c[3]}">${ART[r.id]}<div class="dt"><div class="lv">${[1,2,3].map(i=>`<span class="${i>r.lvl?'off':''}">${LOCK}</span>`).join('')}<span>${r.lvlName}</span></div><h2>${r.name}</h2><p>${r.pitch}</p><span class="st">${r.time}. ${st}.</span><span class="go">${btn}</span></div></a>`}).join('');
+}
+</script>
+</body>
+</html>

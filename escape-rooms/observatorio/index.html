@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Observatorio</title>
+<meta name="description" content="Escape room fácil para dos jugadores en un mismo móvil: un observatorio antiguo de noche, tres salas, 60 minutos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M10 14V10a6 6 0 0 1 12 0v4%22 fill=%22none%22 stroke=%22%23f3ece0%22 stroke-width=%223%22/%3E%3Crect x=%226%22 y=%2214%22 width=%2220%22 height=%2215%22 rx=%223%22 fill=%22%23ff7a59%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../shared/engine.css">
+<style>
+.chalk{background:#1e3a2c;border:8px solid #5b3a23;border-radius:6px;color:#eef3ea;font:600 clamp(24px,8vw,34px)/1.2 Fraunces,Georgia,serif;letter-spacing:.06em;text-align:center;padding:22px 10px}
+.chalk.s{font-size:22px;padding:8px;border-width:5px;margin-bottom:10px}
+.books{display:grid;gap:6px}
+.book{display:grid;grid-template-columns:1.2em minmax(0,1fr) auto 2em;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:0;border-radius:6px;background:var(--c);color:#fbf6ea;text-align:left;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.bt{font:600 16px/1.2 Fraunces,Georgia,serif}
+.by{font-size:14px;opacity:.9;font-variant-numeric:tabular-nums}
+.bn{width:2em;height:2em;border-radius:50%;background:#e7c987;color:#2a1a11;display:grid;place-items:center;font-weight:800}
+.st{color:#e2d7ff;text-shadow:0 0 10px #a68bff;font-size:18px}
+.uvm .card{background:#1b1240;border-color:#3b2a8a}
+.books.uv .book{background:color-mix(in srgb,var(--c) 30%,#2a1366)}
+.sm{width:100%;max-width:420px;aspect-ratio:1;display:block;margin:0 auto;border-radius:12px}
+.disk{width:100%;max-width:330px;display:block;margin:0 auto}
+.disk text{font-family:Fraunces,Georgia,serif;font-weight:700}
+.inner{transition:transform .35s ease}
+.lg{display:grid;grid-template-columns:repeat(3,64px);gap:12px;justify-content:center;margin:8px 0 16px}
+.lg button{height:64px;border-radius:50%;border:3px solid #3d4b4d;background:#141c1e}
+.lg button.on{background:radial-gradient(circle at 40% 35%,#fff6d6,#ffc56b 55%,#c46a1d);border-color:#a8823f;box-shadow:0 0 18px rgba(255,197,107,.5)}
+.tf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.tf label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.tf select{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink);font-size:16px;padding:0 6px}
+.tf .btn{grid-column:1/-1}
+.comet{transform:translate(318px,62px);animation:fly 5s ease-out both}
+@keyframes fly{from{transform:translate(70px,190px)}to{transform:translate(318px,62px)}}
+</style>
+</head>
+<body>
+<noscript>Este juego necesita JavaScript.</noscript>
+<script src="../shared/engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

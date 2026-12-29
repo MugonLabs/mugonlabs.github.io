@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Botica del doctor Roig</title>
+<meta name="description" content="Escape room difícil para dos jugadores en un mismo móvil: una botica de 1897, tres salas, retos encadenados, 60 minutos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M10 14V10a6 6 0 0 1 12 0v4%22 fill=%22none%22 stroke=%22%23f3ece0%22 stroke-width=%223%22/%3E%3Crect x=%226%22 y=%2214%22 width=%2220%22 height=%2215%22 rx=%223%22 fill=%22%23ff7a59%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="../shared/engine.css">
+<style>
+.jars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.jar{display:grid;justify-items:center;gap:2px;padding:10px 4px 8px;border:0;border-radius:18px 18px 10px 10px;background:linear-gradient(#f6f2ea,#ddd6c8);color:#1d2a52;box-shadow:inset 0 -6px 0 #2f4f9e,inset 0 10px 0 #2f4f9e}
+.jar b{font:700 15px/1.15 Fraunces,Georgia,serif}
+.jar i{font-size:13px;color:#53608a}
+.jar.sel{outline:3px solid var(--acc)}
+.scale{width:100%;max-width:340px;display:block;margin:0 auto 6px}
+.wts{display:grid;gap:8px;margin:8px 0}
+.wts>div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wts b{font:600 20px Fraunces,Georgia,serif}
+.lgd{border-collapse:collapse;margin:4px auto 12px}
+.lgd th{font-size:13px;color:var(--mute);font-weight:700;padding:2px 4px}
+.lgd th:first-child{text-align:left}
+.lgd button{width:44px;height:40px;border:1px solid var(--line);background:var(--deep);border-radius:8px;font-size:18px;font-weight:800}
+.lgd button.o{color:var(--acc)}
+.lgd button.x{color:#d98080}
+.plants{display:grid;gap:8px}
+.plant{background:#efe6cf;color:#2a1a11;border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:4px 12px;align-items:center}
+.plant svg{grid-row:span 3;width:46px;height:46px}
+.plant b{font:700 17px/1.2 Fraunces,Georgia,serif}
+.plant span{font-size:14px;color:#5a4428}
+.plant em{font:italic 15px/1.35 Fraunces,Georgia,serif}
+.vess{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:4px 0 10px}
+.ves{border:2px solid var(--line);background:var(--deep);border-radius:14px;padding:8px 4px;display:grid;justify-items:center;gap:4px}
+.ves.on{border-color:var(--acc)}
+.ves svg{width:60px;display:block}
+.ves b{font:600 20px Fraunces,Georgia,serif}
+.ves span{font-size:13px;color:var(--mute)}
+.magic{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin:8px auto}
+.magic div{height:64px;border-radius:6px;background:#c9b8a0;color:#2a1a11;display:grid;place-items:center;font:700 28px Fraunces,Georgia,serif;position:relative;box-shadow:inset 0 -4px 0 #a89478}
+.magic div.blank{background:#b9a890;color:transparent}
+.magic div.star::after{content:"✶";position:absolute;top:2px;right:6px;font-size:16px;color:#6b4a1d}
+.pots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pot{border:1px solid var(--line);background:var(--deep);border-radius:14px;padding:10px;display:grid;gap:6px;justify-items:center;text-align:center}
+.pot svg{width:70px;height:56px}
+.pot p{margin:0;font-size:14px;line-height:1.35}
+.pot .btn{min-height:40px;padding:6px 12px;font-size:14px}
+.pot.on{border-color:var(--acc)}
+.mix{min-height:3em;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0 10px;font-size:15px}
+.mix ol{margin:0;padding-left:1.2em}
+.ing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ing .btn{font-size:14px;min-height:44px;padding:8px}
+.temp{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 4px}
+.drop{transform:translate(0,0);animation:drip 2.4s ease-in 1 both}
+@keyframes drip{0%{transform:translate(0,-30px);opacity:0}30%{opacity:1}100%{transform:translate(0,60px);opacity:1}}
+</style>
+</head>
+<body>
+<noscript>Este juego necesita JavaScript.</noscript>
+<script src="../shared/engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
